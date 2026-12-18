@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Itransition-Task3/1.0.0": {
+        "runtime": {
+          "Itransition-Task3.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Itransition-Task3/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

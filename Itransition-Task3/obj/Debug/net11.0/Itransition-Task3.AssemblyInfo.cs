@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Itransition-Task3")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8331ed7792304998d939506f5876cc4e43f5a791")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+569b29f8049e1fe818f52a2300245c955fd16ac8")]
 [assembly: System.Reflection.AssemblyProductAttribute("Itransition-Task3")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Itransition-Task3")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

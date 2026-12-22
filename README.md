@@ -29,6 +29,7 @@ This repository contains my programming tasks, practical assignments, exercises,
 | Task-01 | Longest Common Substring – JavaScript |
 | Task-02 | SHA3-256 Hash Calculation and Sorting |
 | Task-03 | Lowest Common Multiple (LCM) |
+| Task-04 | Web Game with AI Help Bot |
 
 ## Learning Objectives
 

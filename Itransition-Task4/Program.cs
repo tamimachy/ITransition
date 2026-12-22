@@ -8,6 +8,7 @@ if (!string.IsNullOrEmpty(port)) builder.WebHost.UseUrls($"http://0.0.0.0:{port}
 
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<RoundStore>();
+builder.Services.AddHttpClient<HelpBot>();
 
 var app = builder.Build();
 
@@ -47,7 +48,21 @@ app.MapPost("/api/rounds/{id:guid}/play", (Guid id, PlayRequest req, RoundStore 
     });
 });
 
+// Help bot
+app.MapPost("/api/help", async (HelpRequest req, HelpBot bot, CancellationToken ct) =>
+{
+    if (!MoveSet.TryValidate(req.Moves, out var moves, out var error))
+        return Results.BadRequest(new { error });
+    var question = (req.Question ?? "").Trim();
+    if (question.Length == 0) return Results.BadRequest(new { error = "Ask me something!" });
+    if (question.Length > 500) question = question[..500];
+
+    var (answer, source) = await bot.AnswerAsync(question, moves, ct);
+    return Results.Ok(new { answer, source });
+});
+
 app.Run();
 
 record StartRequest(string[]? Moves);
 record PlayRequest(int Move);
+record HelpRequest(string? Question, string[]? Moves);

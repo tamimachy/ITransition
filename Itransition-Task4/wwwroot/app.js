@@ -216,7 +216,39 @@ function saveSettings() {
   moves = draft.map(m => m.name.trim());
   settingsModal.hide();
   renderGame();
+  renderSuggestions();
   startRound();
+}
+
+// ================= HELP BOT
+function addChat(who, text, source) {
+  const bubble = el("div", { class: `bubble ${who}` }, text);
+  if (source) bubble.append(el("div", { class: "bubble-meta" }, source === "ai" ? "AI answer" : "rule engine"));
+  $("chat").append(bubble);
+  $("chat").scrollTop = $("chat").scrollHeight;
+  return bubble;
+}
+
+// Example questions that use the CURRENT move names
+function renderSuggestions() {
+  const ideas = [`What beats ${moves[0]}?`, `Does ${moves[1]} beat ${moves[0]}?`,
+                 `What does ${moves[moves.length - 1]} beat?`, "What is the best strategy?", "Is the computer fair?"];
+  $("suggestions").replaceChildren(...ideas.map(q =>
+    el("button", { class: "btn btn-sm btn-outline-secondary chip", type: "button", onclick: () => ask(q) }, q)));
+}
+
+async function ask(question) {
+  question = question.trim();
+  if (!question) return;
+  addChat("me", question);
+  const thinking = addChat("bot", "…");
+  try {
+    const data = await api("/api/help", { question, moves });   // send the moves too: the server stores nothing
+    thinking.remove();
+    addChat("bot", data.answer, data.source);
+  } catch (e) {
+    thinking.textContent = "⚠ " + e.message;
+  }
 }
 
 // ================= START
@@ -243,6 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
   $("playAgain").addEventListener("click", startRound);
   $("verifyBtn").addEventListener("click", verify);
 
+    $("chatForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    ask($("chatInput").value);
+    $("chatInput").value = "";
+  });
+
+  addChat("bot", "Hi! I'm the Oracle. Ask me which move beats which, or about strategy and fairness.");
   renderGame();
+  renderSuggestions();
   startRound();
 });

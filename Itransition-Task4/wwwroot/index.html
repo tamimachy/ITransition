@@ -14,6 +14,7 @@
 <nav class="navbar px-3 py-2 game-nav">
   <span class="navbar-brand logo">⚔ RPS<span class="logo-accent">ARENA</span></span>
   <div class="ms-auto d-flex gap-2" id="navButtons">
+    <button class="btn btn-outline-info btn-game-sm" data-bs-toggle="offcanvas" data-bs-target="#botPanel">🤖 Ask the Oracle</button>
     <button class="btn btn-warning btn-game-sm" id="openSettings">⚙ Settings</button>
   </div>
 </nav>
@@ -110,6 +111,21 @@
         <button class="btn btn-warning" id="saveSettings">💾 Save &amp; play</button>
       </div>
     </div>
+  </div>
+</div>
+<!-- Help bot panel -->
+<div class="offcanvas offcanvas-end bot-panel" tabindex="-1" id="botPanel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title section-title">🤖 The Oracle</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div class="chat flex-grow-1 mb-2" id="chat"></div>
+    <div class="d-flex flex-wrap gap-1 mb-2" id="suggestions"></div>
+    <form class="input-group" id="chatForm">
+      <input class="form-control" id="chatInput" placeholder="e.g. What beats Rock?" maxlength="500" autocomplete="off">
+      <button class="btn btn-info" type="submit">Ask</button>
+    </form>
   </div>
 </div>
 

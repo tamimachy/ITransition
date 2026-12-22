@@ -79,3 +79,12 @@ details summary { cursor: pointer; }
 .sortable-ghost { opacity: .4; }
 .move-dot { --h: 200; min-width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
             font-size: .8rem; font-weight: 700; background: hsl(var(--h) 80% 45%); }
+
+/* Help bot */
+.bot-panel { background: #15163a; }
+.chat { overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
+.bubble { max-width: 88%; padding: .55rem .8rem; border-radius: 1rem; white-space: pre-wrap; }
+.bubble.me  { align-self: flex-end; background: #0d6efd; color: #fff; border-bottom-right-radius: .25rem; }
+.bubble.bot { align-self: flex-start; background: rgba(255,255,255,.09); border-bottom-left-radius: .25rem; }
+.bubble-meta { font-size: .65rem; opacity: .55; margin-top: .2rem; text-transform: uppercase; }
+.chip { font-size: .72rem; border-radius: 999px; }

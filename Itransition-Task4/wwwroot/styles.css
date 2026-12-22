@@ -1,0 +1,81 @@
+:root { 
+    --card: rgba(255,255,255,.06); 
+    --card-border: rgba(255,255,255,.12); 
+    --neon: #ffcf33; 
+}
+
+body {
+  font-family: "Rubik", system-ui, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(0,200,255,.18), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255,60,160,.18), transparent 45%),
+    linear-gradient(160deg, #0b0f2a, #241047);
+  background-attachment: fixed;
+}
+
+.game-nav { 
+    background: rgba(0,0,0,.35); 
+    border-bottom: 1px solid var(--card-border); 
+}
+.logo { 
+    font-family: "Bungee", 
+    cursive; color: #fff; 
+}
+.logo-accent { 
+    color: var(--neon); 
+}
+.title, .section-title, .vs, .result-banner, .btn-game, .btn-game-sm { font-family: "Bungee", cursive; }
+.title { font-size: clamp(1.4rem, 4vw, 2.4rem); color: #fff; text-shadow: 0 0 18px rgba(255,207,51,.45); }
+.section-title { color: var(--neon); font-size: 1.15rem; }
+.btn-game-sm { font-size: .8rem; }
+
+.arena-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 1.25rem; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.modal-content.arena-card { background: #191a3a; }
+
+.commit-box, .reveal { max-width: 640px; background: rgba(0,0,0,.35); border-radius: .9rem; padding: .75rem 1rem; }
+.commit-box { border: 1px dashed rgba(255,207,51,.5); }
+.hmac { font-size: .78rem; word-break: break-all; color: #7ee8ff; }
+
+/* Move cards — each move gets its own color from --h (hue) */
+.move-card {
+  --h: 200;
+  background: linear-gradient(160deg, hsl(var(--h) 70% 22%), hsl(var(--h) 60% 12%));
+  border: 2px solid hsl(var(--h) 80% 55%);
+  border-radius: 1.1rem; padding: 1rem .5rem; color: #fff;
+  transition: transform .15s, box-shadow .15s;
+}
+.move-card:hover:not(:disabled) { transform: translateY(-6px) scale(1.04); box-shadow: 0 0 24px hsl(var(--h) 90% 55% / .6); }
+.move-card:disabled { opacity: .45; cursor: wait; }
+.move-name { font-weight: 700; margin-top: .4rem; word-break: break-word; }
+
+.move-badge {
+  --h: 200;
+  width: 64px; height: 64px; margin: 0 auto; display: grid; place-items: center;
+  border-radius: 50%; font-size: 1.9rem; font-weight: 700;
+  background: radial-gradient(circle at 35% 30%, hsl(var(--h) 90% 70%), hsl(var(--h) 80% 35%));
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), 0 0 14px hsl(var(--h) 90% 55% / .5);
+}
+.move-badge.big { width: 96px; height: 96px; font-size: 2.8rem; }
+
+.vs { font-size: 1.8rem; color: var(--neon); }
+.result-banner { font-size: clamp(1.6rem, 6vw, 3rem); }
+.result-win  { color: #3dff8a; text-shadow: 0 0 22px rgba(61,255,138,.6); }
+.result-lose { color: #ff4f6d; text-shadow: 0 0 22px rgba(255,79,109,.6); }
+.result-draw { color: #c9c9ff; }
+.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Rules table */
+details summary { cursor: pointer; }
+.rules-table { font-size: .78rem; text-align: center; }
+.cell-win  { background: rgba(61,255,138,.18) !important; color: #3dff8a !important; }
+.cell-lose { background: rgba(255,79,109,.18) !important; color: #ff6d86 !important; }
+.cell-draw { color: #999 !important; }
+
+/* Settings list */
+.move-row { background: rgba(255,255,255,.04); }
+.drag-handle { cursor: grab; font-size: 1.3rem; color: var(--neon); user-select: none; padding: 0 .25rem; }
+.sortable-ghost { opacity: .4; }
+.move-dot { --h: 200; min-width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+            font-size: .8rem; font-weight: 700; background: hsl(var(--h) 80% 45%); }

@@ -36,20 +36,23 @@
                     <th>Name</th>
                     <th>E-mail</th>
                     <th>Status</th>
-                    <th class="text-nowrap">Last login <i class="bi bi-arrow-down text-secondary"></i></th>
+                    <th class="text-nowrap">Last seen <i class="bi bi-arrow-down text-secondary"></i></th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var user in Model)
                 {
                     var muted = user.IsBlocked ? "text-secondary" : "";
-                    <tr>
+                    <tr class="align-top">
                         <td><input type="checkbox" class="form-check-input" name="ids" value="@user.Id" aria-label="Select @user.Name" /></td>
-                        <td class="@muted @(user.IsBlocked ? "text-decoration-line-through" : "")">@user.Name</td>
+                        <td>
+                            <div class="@muted @(user.IsBlocked ? "text-decoration-line-through" : "")">@user.Name</div>
+                            <div class="small text-secondary">@(user.JobTitle ?? "N/A")</div>
+                        </td>
                         <td class="@muted">@user.Email</td>
                         <td class="@muted">@user.Status</td>
                         <td class="@muted text-nowrap">
-                            @if (user.LastLoginAt is DateTime time)
+                            @if (user.LastSeenAt is DateTime time)
                             {
                                 <time datetime="@time.ToString("O")">@time.ToString("yyyy-MM-dd HH:mm") UTC</time>
                             }
@@ -57,6 +60,7 @@
                             {
                                 <span class="text-secondary">Never</span>
                             }
+                            <partial name="_Sparkline" model="user.GetWeek()" />
                         </td>
                     </tr>
                 }

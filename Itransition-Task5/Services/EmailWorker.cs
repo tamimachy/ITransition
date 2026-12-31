@@ -42,6 +42,8 @@ public class EmailWorker(
         });
 
         using var response = await http.CreateClient().SendAsync(request, token);
-        response.EnsureSuccessStatusCode();
+        var answer = await response.Content.ReadAsStringAsync(token);
+        logger.LogWarning("Brevo answered {Status} for {Email}: {Answer}",
+            (int)response.StatusCode, message.To, answer);
     }
 }

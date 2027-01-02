@@ -13,7 +13,7 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options => options.LoginPath = "/Account/Login");
+    .AddCookie(options => options.LoginPath = "/Login");
 builder.Services.AddSingleton<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
 builder.Services.AddHttpClient();
 builder.Services.AddSingleton<EmailQueue>();
@@ -30,13 +30,14 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Account/Error");
 }
-
+app.UseStatusCodePagesWithReExecute("/Account/Error", "?code={0}");
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseMiddleware<ActiveUserMiddleware>();
 app.UseAuthorization();
-
+app.MapControllerRoute("login", "login", new { controller = "Account", action = "Login" });
+app.MapControllerRoute("register", "register", new { controller = "Account", action = "Register" });
 app.MapControllerRoute("default", "{controller=Users}/{action=Index}/{id?}");
 
 app.Run();

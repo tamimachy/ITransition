@@ -33,17 +33,18 @@
             <thead>
                 <tr>
                     <th><input type="checkbox" class="form-check-input" id="select-all" aria-label="Select all" /></th>
-                    <th>Name</th>
-                    <th>E-mail</th>
-                    <th>Status</th>
-                    <th class="text-nowrap">Last seen <i class="bi bi-arrow-down text-secondary"></i></th>
+                    <th role="button" tabindex="0" data-sort="name">Name <i class="bi text-secondary"></i></th>
+                    <th role="button" tabindex="0" data-sort="email">E-mail <i class="bi text-secondary"></i></th>
+                    <th role="button" tabindex="0" data-sort="status">Status <i class="bi text-secondary"></i></th>
+                    <th role="button" tabindex="0" data-sort="seen" class="text-nowrap">Last seen <i class="bi text-secondary"></i></th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var user in Model)
                 {
                     var muted = user.IsBlocked ? "text-secondary" : "";
-                    <tr class="align-top">
+                    <tr class="align-top" data-name="@user.Name" data-email="@user.Email" data-status="@user.Status"
+                        data-seen="@user.LastSeenAt?.ToString("yyyy-MM-dd HH:mm:ss.fff")">
                         <td><input type="checkbox" class="form-check-input" name="ids" value="@user.Id" aria-label="Select @user.Name" /></td>
                         <td>
                             <div class="@muted @(user.IsBlocked ? "text-decoration-line-through" : "")">@user.Name</div>
@@ -60,7 +61,10 @@
                             {
                                 <span class="text-secondary">Never</span>
                             }
-                            <partial name="_Sparkline" model="user.GetWeek()" />
+                            @if (user.Activities.Count > 0)
+                            {
+                                <partial name="_Sparkline" model="user.GetWeek()" />
+                            }
                         </td>
                     </tr>
                 }

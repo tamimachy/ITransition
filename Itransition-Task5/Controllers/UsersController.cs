@@ -17,6 +17,7 @@ public class UsersController(AppDbContext db) : Controller
             .Include(u => u.Activities.Where(a => a.Day >= weekStart))
             .OrderByDescending(u => u.LastSeenAt != null)
             .ThenByDescending(u => u.LastSeenAt)
+            .ThenBy(u => u.Email)
             .ToListAsync();
         return View(users);
     }

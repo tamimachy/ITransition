@@ -10,3 +10,7 @@
 {
     <div class="alert alert-danger" role="alert">@error</div>
 }
+@if (ViewData["Info"] is string info)
+{
+    <div class="alert alert-info" role="status">@info</div>
+}

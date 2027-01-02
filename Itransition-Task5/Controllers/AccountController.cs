@@ -41,11 +41,19 @@ public class AccountController(AppDbContext db, IPasswordHasher<AppUser> hasher,
         return RedirectToAction(nameof(Login));
     }
 
-    [HttpGet]
-    public IActionResult Login(bool ended = false)
+        [HttpGet]
+    public IActionResult Login(string? reason, string? returnUrl)
     {
-        if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", "Users");
-        if (ended) ViewData["Error"] = "Your account was blocked or deleted.";
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            if (TempData.Peek("Success") is null && TempData.Peek("Error") is null)
+                TempData["Success"] = "You are already signed in.";
+            return RedirectToAction("Index", "Users");
+        }
+
+        if (reason == "blocked") ViewData["Error"] = "Your account is blocked, so you were signed out.";
+        else if (reason == "deleted") ViewData["Error"] = "Your account was deleted, so you were signed out.";
+        else if (returnUrl is not null) ViewData["Info"] = "Please sign in to see this page.";
         return View(new LoginViewModel());
     }
 
@@ -92,8 +100,17 @@ public class AccountController(AppDbContext db, IPasswordHasher<AppUser> hasher,
         return RedirectToAction(nameof(Login));
     }
 
-    public IActionResult Error() => View();
-
+    public IActionResult Error() => View();    [IgnoreAntiforgeryToken]
+    public IActionResult Error(int code = 500)
+    {
+        ViewData["Message"] = code switch
+        {
+            404 => "This page does not exist. Check the address.",
+            400 => "The page was out of date, so your request was not processed. Please open it again and retry.",
+            _ => "Your request was not processed because of a server error. Please try again."
+        };
+        return View();
+    }
     private AppUser CreateUser(RegisterViewModel model)
     {
         var user = new AppUser

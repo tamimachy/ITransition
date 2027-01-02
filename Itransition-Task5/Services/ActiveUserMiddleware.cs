@@ -15,15 +15,21 @@ public class ActiveUserMiddleware(RequestDelegate next)
 
         if (!isPublic && isLoggedIn && !await CheckAndRecordAsync(context.User, db))
         {
+            var reason = await GetReasonAsync(context.User, db);
             await context.SignOutAsync();
-            context.Response.Redirect("/Account/Login?ended=true");
+            context.Response.Redirect($"/login?reason={reason}");
             return;
         }
 
         await next(context);
     }
 
+    private static async Task<string> GetReasonAsync(ClaimsPrincipal principal, AppDbContext db) =>
+        Guid.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var id)
+        && await db.Users.AnyAsync(u => u.Id == id) ? "blocked" : "deleted";
+
     // Updates "last seen" only for an existing, non-blocked user. No updated row means no access.
+    
     private static async Task<bool> CheckAndRecordAsync(ClaimsPrincipal principal, AppDbContext db)
     {
         if (!Guid.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var id)) return false;

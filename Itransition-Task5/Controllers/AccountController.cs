@@ -100,7 +100,7 @@ public class AccountController(AppDbContext db, IPasswordHasher<AppUser> hasher,
         return RedirectToAction(nameof(Login));
     }
 
-    public IActionResult Error() => View();    [IgnoreAntiforgeryToken]
+    [IgnoreAntiforgeryToken]    
     public IActionResult Error(int code = 500)
     {
         ViewData["Message"] = code switch
